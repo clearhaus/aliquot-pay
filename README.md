@@ -46,7 +46,7 @@ for these gems in parallel.
       s.name     = 'aliquot-pay'
       s.version  = '${NEW_ALIQUOT-PAY_VERSION}'
       ...
-      s.add_runtime_dependency 'aliquot', '~> ${NEW_ALIQUOT_VERSION}'
+      s.add_runtime_dependency 'aliquot', '>= ${NEW_ALIQUOT_VERSION}'
       ...
     end
     ```

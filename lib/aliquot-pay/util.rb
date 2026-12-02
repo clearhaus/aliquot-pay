@@ -1,5 +1,4 @@
 require 'openssl'
-require 'hkdf'
 
 class AliquotPay
   class Util
@@ -22,12 +21,8 @@ class AliquotPay
       end
 
       input_keying_material = ephemeral_public_key + shared_secret
-      if OpenSSL.const_defined?(:KDF) && OpenSSL::KDF.respond_to?(:hkdf)
-        h = OpenSSL::Digest::SHA256.new
-        hbytes = OpenSSL::KDF.hkdf(input_keying_material, hash: h, salt: '', length: key_length * 2, info: info)
-      else
-        hbytes = HKDF.new(input_keying_material, algorithm: 'SHA256', info: info).next_bytes(key_length * 2)
-      end
+      h = OpenSSL::Digest::SHA256.new
+      hbytes = OpenSSL::KDF.hkdf(input_keying_material, hash: h, salt: '', length: key_length * 2, info: info)
 
       {
         aes_key: hbytes[0, key_length],

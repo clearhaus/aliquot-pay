@@ -3,7 +3,7 @@
 
 Gem::Specification.new do |s|
   s.name     = 'aliquot-pay'
-  s.version  = '4.0.1'
+  s.version  = '4.0.2'
   s.author   = 'Clearhaus'
   s.email    = 'hello@clearhaus.com'
   s.summary  = 'Generates Google Pay test dummy tokens'
@@ -12,9 +12,9 @@ Gem::Specification.new do |s|
 
   s.files = Dir.glob('lib/**/*.rb')
 
-  s.add_runtime_dependency 'base64',  '~> 0.2'
-  s.add_runtime_dependency 'hkdf',    '~> 0.3'
-  s.add_runtime_dependency 'aliquot', '~> 3.0'
+  s.add_runtime_dependency 'aliquot', '>= 3.0'
+  s.add_runtime_dependency 'base64',  '>= 0.2'
+  s.add_runtime_dependency 'openssl', '>= 2.2'
 
-  s.add_development_dependency 'rspec', '~> 3'
+  s.add_development_dependency 'rspec', '>= 3'
 end
